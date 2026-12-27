@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Стереометрия: сечения и измерения</title>
+<meta name="claude:search" content="Интерактивный тренажёр по математике: стереометрия с 3D-сечениями, планиметрия треугольника, тригонометрический круг, графики функций и задачи с проверкой ответа.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Neucha&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fafbfc;--ink:#171a2b;--card:#fff;--hot:#e8437f;--acc:#2563eb;--line:#e2e4f0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#10111a;--ink:#eceefa;--card:#1b1d2b;--hot:#ff6fa3;--acc:#8d84ff;--line:#2c2f43}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#10111a;--ink:#eceefa;--card:#1b1d2b;--hot:#ff6fa3;--acc:#8d84ff;--line:#2c2f43}
+html,body{height:100%;margin:0}
+body{display:flex;flex-direction:column;color:var(--ink);font:500 14px Manrope,system-ui,sans-serif;background:var(--bg);overflow-y:auto}
+h1{font:800 22px Manrope,system-ui,sans-serif;letter-spacing:-.02em;margin:8px 12px 0}
+.bar{display:flex;gap:8px;padding:6px 10px;overflow-x:auto;flex:none;align-items:center}
+button{font:inherit;white-space:nowrap;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 13px;min-height:40px}
+button:active{transform:scale(.96)}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+[data-m]{flex:1;font-weight:700}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.bar[hidden]{display:none}
+#stage{flex:1 0 280px;position:relative;margin:2px 10px;background:var(--card);border-radius:20px;box-shadow:0 8px 30px #1d1a5a14}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:8px}
+output{display:block;margin:6px 10px;padding:10px 14px;background:var(--card);border-left:4px solid var(--acc);border-radius:12px;min-height:2.8em}
+label{display:flex;gap:6px;align-items:center;flex:1;white-space:nowrap}
+input{width:100%;min-width:60px;accent-color:var(--acc)}
+</style>
+<style>.pick{font:600 15px Manrope,system-ui,sans-serif;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;margin:6px 12px 0;flex:none}button{border-radius:8px}#stage,#s2{border:1px solid var(--line);border-radius:12px!important;box-shadow:none!important}#subj,#shapes,#types,#opts{display:none!important}#stereo{display:contents}html:root:root{color-scheme:dark;--bg:#24453a;--ink:#f1f3ea;--card:#1f3d33;--hot:#ffa8b8;--acc:#ffe08a;--line:#f1f3ea55}html{background:#8a5a32}html body{font-family:Neucha,'Comic Sans MS',cursive;font-size:17px;background:radial-gradient(ellipse at 20% 30%,#ffffff12,transparent 45%),radial-gradient(ellipse at 80% 75%,#ffffff0d,transparent 40%),var(--bg);border:7px solid #8a5a32;border-radius:6px;box-sizing:border-box}html h1,html button,html select,html input,html .pick,html output,html label{font-family:Neucha,'Comic Sans MS',cursive;text-shadow:0 0 2px #ffffff55}html button,html .pick,html input:not([type=range]){border:2px dashed var(--line);background:transparent}html button[aria-pressed=true]{background:var(--acc);color:var(--bg);text-shadow:none}option{background:#1f3d33;color:#f1f3ea}html #stage,html #s2{border:2px solid var(--line);background:transparent}html output{background:transparent;border:0;border-top:2px dashed var(--line);border-radius:0}canvas{filter:drop-shadow(0 0 1px #ffffff99)}html #stage,html #s2{box-shadow:inset 0 0 40px #0006,0 10px 24px #0007!important;animation:rise .45s ease-out}html button{box-shadow:0 4px 10px #0005;transition:transform .15s,box-shadow .15s,background .2s}html button:hover{transform:translateY(-2px);box-shadow:0 7px 14px #0006}html button:active{transform:scale(.95);box-shadow:0 2px 4px #0006}html select.pick{appearance:none;-webkit-appearance:none;border:2px solid var(--line);border-radius:14px;padding:12px 44px 12px 16px;font-size:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M2 2l6 6 6-6' fill='none' stroke='%23ffe08a' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center,linear-gradient(160deg,#35604f,#1c372e);box-shadow:0 6px 14px #0006,inset 0 1px 0 #ffffff22;animation:rise .35s ease-out;transition:transform .15s,border-color .2s}html select.pick:hover,html select.pick:focus{border-color:var(--acc);transform:translateY(-1px)}html output{box-shadow:0 6px 14px #0004;animation:rise .5s ease-out}@keyframes rise{from{opacity:0;transform:translateY(10px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}[hidden]{display:none!important}#subj{padding-top:10px}#subj button{font-weight:800}#subj [aria-pressed=true]{background:var(--ink);border-color:var(--ink)}#other{flex:1 0 auto;display:flex;flex-direction:column}#s2{flex:none;height:52vh;min-height:300px;position:relative;margin:2px 10px;background:var(--card);border-radius:20px}#o2{height:5.6em;overflow-y:auto;flex:none}input:not([type=range]){font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;flex:1;width:auto}</style>
+<nav class="bar" id="subj"></nav>
+<div id="other" hidden><div class="bar" id="opts"></div><div id="s2"><canvas id="c2" aria-label="Чертёж"></canvas></div><output id="o2"></output><div class="bar" id="ctl"></div></div>
+<div id="stereo">
+<div class="bar" id="shapes"></div>
+<div class="bar"><button data-m="sec">Сечение</button><button data-m="dist">Расстояние</button><button data-m="ang">Угол</button></div>
+<div class="bar" id="types" aria-label="Вид сечения"></div>
+<div id="stage"><canvas id="cv" aria-label="3D-чертёж фигуры"></canvas><div class="zoom"><button id="in" aria-label="Приблизить">+</button><button id="outz" aria-label="Отдалить">−</button><button id="home" aria-label="Исходный вид">⟲</button></div></div>
+<output id="out"></output>
+<div class="bar" id="cuts"></div>
+<div class="bar" id="sizes"></div>
+<div class="bar"><button id="demo">Показать пример</button><button id="undo">Убрать точку</button><button id="clear">Очистить</button></div>
+</div>
+<script>
+const $=id=>document.getElementById(id),cv=$('cv'),g=cv.getContext('2d');
+const SHAPES={cube:'Куб',box:'Параллелепипед',tet:'Тетраэдр',pyr:'Пирамида',prism:'Призма',ball:'Шар',cone:'Конус'};
+let shape='cube',mode='sec',pts=[],size={a:4,b:4,h:5,r:3},yaw=-.5,pitch=.4,zoom=1,V=[],F=[],E=[],P=[],S=1,W=0,H=0;
+const add=(p,q)=>p.map((v,i)=>v+q[i]),sub=(p,q)=>p.map((v,i)=>v-q[i]),mul=(p,k)=>p.map(v=>v*k),dot=(p,q)=>p[0]*q[0]+p[1]*q[1]+p[2]*q[2],len=p=>Math.hypot(...p),
+cross=(p,q)=>[p[1]*q[2]-p[2]*q[1],p[2]*q[0]-p[0]*q[2],p[0]*q[1]-p[1]*q[0]],mean=a=>mul(a.reduce(add),1/a.length),fmt=x=>(+x.toFixed(2)).toString().replace('.',','),clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const M=72,range=n=>[...Array(n).keys()];
+function build(){
+  const {r}=size,a=size.a,cube=shape=='cube',b=cube?a:size.b,h=cube?a:size.h;
+  const rect=y=>[[-a/2,y,b/2],[a/2,y,b/2],[a/2,y,-b/2],[-a/2,y,-b/2]];
+  const tri=y=>[[-a/2,y,a*.2887],[a/2,y,a*.2887],[0,y,-a*.5774]];
+  let names=[];V=[];F=[];
+  if(shape=='tet'){const t=a*Math.sqrt(2/3);V=[...tri(-t/4),[0,t*.75,0]];names=[...'ABCD'];F=[[0,1,2],[0,1,3],[1,2,3],[2,0,3]]}
+  else if(shape=='pyr'){V=[...rect(-h/3),[0,h*2/3,0]];names=[...'ABCDS'];F=[[0,1,2,3],[0,1,4],[1,2,4],[2,3,4],[3,0,4]]}
+  else if(shape=='cone'){V=range(M).map(i=>[r*Math.sin(i*2*Math.PI/M),-size.h/3,r*Math.cos(i*2*Math.PI/M)]);V.push([0,size.h*2/3,0]);
+    'ABCD'.split('').forEach((c,i)=>names[i*M/4]=c);names[M]='S';F=[range(M),...range(M).map(i=>[i,(i+1)%M,M])]}
+  else if(shape!='ball'){const base=shape=='prism'?tri:rect,lo=base(-h/2),n=lo.length;V=[...lo,...base(h/2)];
+    const L=[...'ABCD'.slice(0,n)];names=[...L,...L.map(c=>c+'₁')];const id=range(n);F=[id,id.map(i=>i+n),...id.map(i=>[i,(i+1)%n,(i+1)%n+n,i+n])]}
+  V.names=names;
+  const m={};F.forEach((f,k)=>f.forEach((i,j)=>{const q=f[(j+1)%f.length],key=Math.min(i,q)+'-'+Math.max(i,q);(m[key]||(m[key]={i,j:q,f:[]})).f.push(k)}));
+  E=Object.values(m);
+}
+// на шаре точка — направление из центра, на остальных телах — веса вершин
+const pos=w=>shape=='ball'?mul(w,size.r):w.reduce((s,[i,k])=>add(s,mul(V[i],k)),[0,0,0]);
+function rot([x,y,z]){const X=x*Math.cos(yaw)+z*Math.sin(yaw),Z=-x*Math.sin(yaw)+z*Math.cos(yaw);return[X,y*Math.cos(pitch)-Z*Math.sin(pitch),y*Math.sin(pitch)+Z*Math.cos(pitch)]}
+function unrot([X,Y,Z]){const y=Y*Math.cos(pitch)+Z*Math.sin(pitch),z=-Y*Math.sin(pitch)+Z*Math.cos(pitch);return[X*Math.cos(yaw)-z*Math.sin(yaw),y,X*Math.sin(yaw)+z*Math.cos(yaw)]}
+function scr(p){const r=rot(p);return[W/2+r[0]*S,H/2-r[1]*S,r[2]]}
+const ring=(c,u,v,r)=>range(97).map(i=>add(c,add(mul(u,r*Math.cos(i*Math.PI/48)),mul(v,r*Math.sin(i*Math.PI/48)))));
+let cut='pts',tt=50,deg=35;
+function plane(){
+  if(cut!='pts'){
+    const t=deg*Math.PI/180,unit=n=>mul(n,1/len(n));
+    if(cut=='hex')return{p:[0,0,0],N:unit([1/size.a,1/(shape=='cube'?size.a:size.h),1/(shape=='cube'?size.a:size.b)])};
+    if(cut=='diag'){
+      if(shape=='ball'||shape=='cone')return{p:[0,0,0],N:[0,0,1]};
+      const [p,q,r]={cube:[V[0],V[2],V[6]],box:[V[0],V[2],V[6]],pyr:[V[0],V[2],V[4]],tet:[V[0],V[3],mean([V[1],V[2]])],prism:[V[0],V[3],mean([V[1],V[2]])]}[shape];
+      return{p,N:unit(cross(sub(q,p),sub(r,p)))};
+    }
+    const N=cut=='par'?[0,1,0]:cut=='vert'?[Math.cos(t),0,Math.sin(t)]:[Math.sin(t),Math.cos(t),0];
+    const d=shape=='ball'?[-size.r,size.r]:V.map(v=>dot(v,N)),lo=Math.min(...d),hi=Math.max(...d);
+    return{p:mul(N,lo+(hi-lo)*tt/100),N};
+  }
+  const [p,q,r]=pts.map(pos),n=cross(sub(q,p),sub(r,p)),l=len(n);return l<1e-6?null:{p,N:mul(n,1/l)}}
+function section(){
+  if(cut=='pts'&&pts.length<3)return null;const pl=plane();if(!pl)return[];const {p,N}=pl;
+  if(shape=='ball'){const d=dot(p,N),u=sub(p,mul(N,d)),rr=len(u),e=mul(u,1/rr),s=ring(mul(N,d),e,cross(N,e),rr);s.rad=rr;s.d=Math.abs(d);return s}
+  const d=V.map(v=>dot(sub(v,p),N)),out=[],put=x=>{if(!out.some(o=>len(sub(o,x))<1e-5))out.push(x)};
+  E.forEach(({i,j})=>{if(Math.abs(d[i])<1e-6)put(V[i]);if(Math.abs(d[j])<1e-6)put(V[j]);
+    if(d[i]*d[j]<0&&Math.abs(d[i])>1e-6&&Math.abs(d[j])>1e-6)put(add(V[i],mul(sub(V[j],V[i]),d[i]/(d[i]-d[j]))))});
+  if(!out.length)return out;
+  const c=mean(out),u=sub(out[0],c),v=cross(N,u),ang=x=>Math.atan2(dot(sub(x,c),v),dot(sub(x,c),u));
+  return out.sort((x,y)=>ang(x)-ang(y));
+}
+function kind(sec){
+  if(shape!='cone')return({3:'треугольник',4:'четырёхугольник',5:'пятиугольник',6:'шестиугольник'})[sec.length]||'многоугольник';
+  const {p,N}=plane(),c=Math.abs(N[1]),t=Math.cos(Math.atan2(size.h,size.r));
+  if(Math.abs(dot(sub(V[M],p),N))<.03)return'треугольник (через вершину)';
+  if(c>.999)return'круг';
+  return Math.abs(c-t)<.01?'часть параболы':c>t?'эллипс или его часть':'часть гиперболы';
+}
+function info(sec){
+  const need=mode=='dist'?2:3;
+  if((mode!='sec'||cut=='pts')&&pts.length<need)return`Точка ${pts.length+1} из ${need}: коснитесь фигуры. Ведите пальцем, чтобы повернуть.`;
+  const p=pts.map(pos);
+  if(mode=='dist')return`Расстояние MN = ${fmt(len(sub(p[0],p[1])))} (по прямой)`;
+  if(mode=='ang'){const a=sub(p[0],p[1]),b=sub(p[2],p[1]),l=len(a)*len(b);return l?`Угол MNK = ${fmt(Math.acos(clamp(dot(a,b)/l,-1,1))*180/Math.PI)}°`:'Точки совпали, передвиньте одну из них.'}
+  if(sec.length<3)return cut=='pts'?'Точки лежат на одной прямой. Передвиньте одну из них.':'Плоскость только касается фигуры, сдвиньте ползунок.';
+  if(shape=='ball')return`Сечение: круг радиуса ${fmt(sec.rad)}. Площадь ${fmt(Math.PI*sec.rad**2)}. До центра шара ${fmt(sec.d)}.`;
+  let s=[0,0,0],per=0;sec.forEach((x,i)=>{const y=sec[(i+1)%sec.length];s=add(s,cross(x,y));per+=len(sub(y,x))});
+  const eq=shape=='cone'?'≈ ':'';
+  return`Сечение: ${kind(sec)}. Площадь ${eq}${fmt(len(s)/2)}, периметр ${eq}${fmt(per)}.`;
+}
+function draw(){
+  const css=getComputedStyle(document.documentElement),col=n=>css.getPropertyValue(n),ink=col('--ink'),hot=col('--hot');
+  const ball=shape=='ball';
+  S=Math.min(W,H)*.4/(ball?size.r:Math.max(...V.map(len)))*zoom;P=V.map(scr);
+  g.clearRect(0,0,W,H);g.lineJoin=g.lineCap='round';
+  const path=a=>{g.beginPath();a.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0],p[1]))};
+  const line=(a,c,w,dash)=>{path(a);g.strokeStyle=c;g.lineWidth=w;g.setLineDash(dash?[6,6]:[]);g.stroke()};
+  const text=(t,p,c)=>{g.fillStyle=c;g.font='600 17px Oswald,sans-serif';g.fillText(t,p[0]+8,p[1]-8)};
+  const sec=mode=='sec'?section():null;
+  if(sec&&sec.length){const a=sec.map(scr);path(a);g.closePath();g.fillStyle=hot;g.globalAlpha=.3;g.fill();g.globalAlpha=1;line([...a,a[0]],hot,3.5)}
+  if(ball){
+    g.setLineDash([]);g.beginPath();g.arc(W/2,H/2,size.r*S,0,7);g.strokeStyle=ink;g.lineWidth=2.5;g.stroke();
+    [[[1,0,0],[0,0,1]],[[1,0,0],[0,1,0]]].forEach(([u,v])=>{const a=ring([0,0,0],u,v,size.r).map(scr);for(let i=0;i<96;i+=2)line([a[i],a[i+1],a[i+2]],ink,1.3,a[i+1][2]<0)});
+    const o=scr([0,0,0]);text('O',o,ink);g.fillRect(o[0]-2,o[1]-2,4,4);
+  }else{
+    const front=F.map(f=>{const q=f.map(i=>V[i]),n0=cross(sub(q[1],q[0]),sub(q[2],q[0]));return rot(dot(n0,mean(q))<0?mul(n0,-1):n0)[2]>1e-6});
+    E.forEach(e=>{const[x,y]=e.f;if(shape=='cone'&&x&&y&&front[x]==front[y])return;line([P[e.i],P[e.j]],ink,2.2,!e.f.some(k=>front[k]))});
+    V.names.forEach((n,i)=>n&&text(n,P[i],ink));
+  }
+  const Q=pts.map(w=>scr(pos(w)));
+  if(mode!='sec'&&Q.length>1)line(Q,hot,3);
+  g.setLineDash([]);
+  Q.forEach((p,i)=>{g.beginPath();g.arc(p[0],p[1],7,0,7);g.fillStyle=hot;g.fill();g.strokeStyle=ink;g.lineWidth=2;g.stroke();text('MNK'[i],[p[0],p[1]+28],hot)});
+  $('out').textContent=info(sec);
+}
+function pick(x,y){
+  if(shape=='ball'){let X=(x-W/2)/(S*size.r),Y=(H/2-y)/(S*size.r),d=Math.hypot(X,Y);if(d>1.12)return;if(d>1){X/=d;Y/=d}return unrot([X,Y,Math.sqrt(Math.max(0,1-X*X-Y*Y))])}
+  const near=(p,r)=>Math.hypot(p[0]-x,p[1]-y)<r,best=a=>a.sort((m,n)=>n.z-m.z)[0]?.w;
+  let c=[];V.names.forEach((n,i)=>n&&near(P[i],18)&&c.push({z:P[i][2],w:[[i,1]]}));
+  if(shape=='cone'){const w=range(4).map(i=>[i*M/4,.25]),o=scr(pos(w));if(near(o,16))c.push({z:o[2],w})}
+  if(c.length)return best(c);
+  c=E.map(({i,j})=>{const a=P[i],b=P[j],dx=b[0]-a[0],dy=b[1]-a[1];let t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1),0,1);
+    if(shape!='cone'&&near([a[0]+dx/2,a[1]+dy/2],16))t=.5;
+    return near([a[0]+dx*t,a[1]+dy*t],shape=='cone'?5:13)&&{z:a[2]+(b[2]-a[2])*t,w:[[i,1-t],[j,t]]}}).filter(Boolean);
+  if(c.length)return best(c);
+  F.forEach(f=>{for(let k=1;k<f.length-1;k++){const [i,j,l]=[f[0],f[k],f[k+1]],a=P[i],b=P[j],d=P[l];
+    const D=(b[1]-d[1])*(a[0]-d[0])+(d[0]-b[0])*(a[1]-d[1]);if(Math.abs(D)<.5)continue;
+    const u=((b[1]-d[1])*(x-d[0])+(d[0]-b[0])*(y-d[1]))/D,v=((d[1]-a[1])*(x-d[0])+(a[0]-d[0])*(y-d[1]))/D,t=1-u-v;
+    if(u>=-1e-9&&v>=-1e-9&&t>=-1e-9)c.push({z:u*a[2]+v*b[2]+t*d[2],w:[[i,u],[j,v],[l,t]]})}});
+  return best(c);
+}
+function cuts(){
+  const list={pts:'По 3 точкам',par:'Параллельно основанию',vert:'Вертикальное',tilt:'Наклонное',diag:{ball:'Большой круг',cone:'Осевое',tet:'Через ребро',prism:'Через ребро'}[shape]||'Диагональное'};
+  if(shape=='cube'||shape=='box')list.hex='Шестиугольник';
+  if(!list[cut])cut='pts';
+  $('types').hidden=mode!='sec';
+  $('types').innerHTML=Object.keys(corners()).map(n=>`<button data-n="${n}">${n} ${n<5?'угла':'углов'}</button>`).join('')+Object.entries(list).map(([k,n])=>`<button data-c="${k}" aria-pressed="${k==cut}">${n}</button>`).join('');
+  const s=(id,name,min,max,v)=>`<label>${name}<input type="range" id="${id}" aria-label="${name}" min="${min}" max="${max}" value="${v}"></label>`;
+  const moving=['par','vert','tilt'].includes(cut);
+  $('cuts').hidden=mode!='sec'||!moving;
+  $('cuts').innerHTML=moving?s('tt','Сдвиг',2,98,tt)+(cut=='par'?'':s('deg',cut=='vert'?'Поворот':'Наклон',0,cut=='vert'?180:90,deg)):'';
+}
+// три точки, дающие сечение с нужным числом углов
+function corners(){
+  const v=i=>[[i,1]],on=(i,j,t=.5)=>[[i,1-t],[j,t]];
+  const cube={3:[on(0,1),on(0,3),on(0,4)],4:[on(0,4),on(1,5),on(2,6)],5:[on(0,4,.75),on(1,5,.25),on(3,7,.25)],6:[on(1,2),on(4,5),on(3,7)]};
+  return{cube,box:cube,tet:{3:[on(0,3),on(1,3),on(2,3)],4:[on(0,2),on(1,2),on(1,3)]},
+    pyr:{3:[on(0,1),on(0,3),on(0,4)],4:[on(0,4),on(1,4),on(2,4)],5:[on(0,1),on(1,2),on(2,4)]},
+    prism:{3:[v(0),v(1),v(5)],4:[on(0,2),on(1,2),on(4,5)],5:[on(0,1,.25),on(0,2),on(2,5)]},
+    cone:{3:[v(0),v(M/2),v(M)]},ball:{}}[shape];
+}
+$('types').onclick=e=>{const{c,n}=e.target.dataset;
+  if(n){cut='pts';pts=corners()[n];const x=$('types').scrollLeft;cuts();$('types').scrollLeft=x;draw();return}
+  if(!c)return;cut=c;pts=[];const x=$('types').scrollLeft;cuts();$('types').scrollLeft=x;draw()};
+$('cuts').oninput=e=>{if(e.target.id=='tt')tt=+e.target.value;else deg=+e.target.value;draw()};
+const need=()=>mode=='dist'?2:mode=='sec'&&cut!='pts'?0:3,ptr=new Map();
+let start,moved,held=-1,gap=0;
+const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const scale=k=>{zoom=clamp(zoom*k,.5,2.5);draw()};
+const spread=()=>{const[a,b]=[...ptr.values()];return Math.hypot(a[0]-b[0],a[1]-b[1])};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,at(e));
+  if(ptr.size>1){moved=true;held=-1;gap=spread();return}
+  start=at(e);moved=false;held=pts.findIndex(w=>{const p=scr(pos(w));return Math.hypot(p[0]-start[0],p[1]-start[1])<22})};
+cv.onpointermove=e=>{const last=ptr.get(e.pointerId);if(!last)return;const p=at(e);ptr.set(e.pointerId,p);
+  if(ptr.size>1){const s=spread();if(gap)scale(s/gap);gap=s;return}
+  if(Math.hypot(p[0]-start[0],p[1]-start[1])>7)moved=true;
+  if(moved){if(held>=0){const w=pick(...p);if(w)pts[held]=w}else{yaw+=(p[0]-last[0])*.01;pitch=clamp(pitch+(p[1]-last[1])*.01,-1.5,1.5)}draw()}};
+cv.onpointerup=e=>{if(ptr.size==1&&!moved&&held<0&&pts.length<need()){const w=pick(...at(e));if(w){pts.push(w);draw()}}ptr.delete(e.pointerId)};
+cv.onpointercancel=e=>ptr.delete(e.pointerId);
+cv.onwheel=e=>{e.preventDefault();scale(e.deltaY<0?1.1:.9)};
+function sliders(){
+  const keys={cube:['a'],tet:['a'],prism:['a','h'],box:['a','b','h'],pyr:['a','b','h'],ball:['r'],cone:['r','h']}[shape];
+  $('sizes').innerHTML=keys.map(k=>`<label>${k} = <b>${size[k]}</b><input type="range" aria-label="${k}" min="1" max="10" value="${size[k]}" data-k="${k}"></label>`).join('');
+}
+$('sizes').oninput=e=>{size[e.target.dataset.k]=+e.target.value;e.target.previousElementSibling.textContent=e.target.value;build();draw()};
+$('shapes').innerHTML=Object.entries(SHAPES).map(([k,n])=>`<button data-s="${k}">${n}</button>`).join('');
+const press=(attr,val)=>document.querySelectorAll(`[data-${attr}]`).forEach(b=>b.setAttribute('aria-pressed',b.dataset[attr]==val));
+const setShape=s=>{shape=s;pts=[];build();sliders();press('s',s);cuts();draw()};
+const setMode=m=>{mode=m;pts=pts.slice(0,need());press('m',m);cuts();draw()};
+$('shapes').onclick=e=>e.target.dataset.s&&setShape(e.target.dataset.s);
+document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>setMode(b.dataset.m));
+$('demo').onclick=()=>{
+  if(mode=='sec'){cut='pts';cuts()}
+  const v=i=>[[i,1]],mid=(i,j)=>[[i,.5],[j,.5]],unit=p=>mul(p,1/len(p));
+  const ex={cube:[mid(0,1),mid(1,2),mid(5,6)],box:[v(0),v(2),v(5)],tet:[mid(0,1),mid(1,2),mid(1,3)],pyr:[mid(0,1),mid(1,2),mid(2,4)],prism:[v(0),v(1),v(5)],
+    cone:[v(0),v(M/2),mid(M/4,M)],ball:[[1,.3,0],[0,.6,1],[-.5,0,1]].map(unit)}[shape];
+  pts=ex.slice(0,need());draw()};
+$('undo').onclick=()=>{pts.pop();draw()};
+$('clear').onclick=()=>{pts=[];draw()};
+$('in').onclick=()=>scale(1.2);$('outz').onclick=()=>scale(1/1.2);
+$('home').onclick=()=>{yaw=-.5;pitch=.4;zoom=1;draw()};
+new ResizeObserver(()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*devicePixelRatio;cv.height=H*devicePixelRatio;g.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);draw()}).observe($('stage'));
+matchMedia('(prefers-color-scheme:dark)').onchange=draw;
+new MutationObserver(draw).observe(document.documentElement,{attributes:true});
+document.fonts&&document.fonts.ready.then(()=>draw());
+build();sliders();press('s',shape);setMode('sec');
+</script>
+<script>
+(()=>{
+const c=$('c2'),x=c.getContext('2d'),R=Math.PI/180,f=n=>(+n.toFixed(2)).toString().replace('.',',');
+let sub='st',W=0,H=0,T=[[.15,.75],[.85,.75],[.35,.2]],on={},drag=-1,deg=30,expr='x^2-2',k=30,q=0;
+const col=n=>getComputedStyle(document.documentElement).getPropertyValue(n);
+const line=(p,clr,w=2)=>{x.beginPath();p.forEach((a,i)=>a&&(i&&p[i-1]?x.lineTo(...a):x.moveTo(...a)));x.strokeStyle=clr;x.lineWidth=w;x.stroke()};
+const circ=(o,r,clr)=>{x.beginPath();x.arc(o[0],o[1],r,0,7);x.strokeStyle=clr;x.lineWidth=2;x.stroke()};
+const txt=(t,a)=>{x.fillStyle=col('--ink');x.font='700 14px Manrope,sans-serif';x.fillText(t,a[0]+6,a[1]-6)};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+const TASKS=[['Ребро куба равно 3. Найдите объём.',27],['Катеты прямоугольного треугольника равны 6 и 8. Найдите гипотенузу.',10],['Найдите sin 30°.',.5],['Найдите объём шара радиуса 3, делённый на π.',36],['Стороны прямоугольника 4 и 7. Найдите площадь.',28],['cos α = 0,6, угол α острый. Найдите sin α.',.8],['Радиус основания конуса 3, высота 4. Найдите образующую.',5],['Рёбра прямоугольного параллелепипеда 2, 3 и 6. Найдите диагональ.',7],['Ребро куба 2. Найдите площадь сечения через середины трёх рёбер из одной вершины (до сотых).',.87],['Объём конуса равен 12. Найдите объём цилиндра с теми же основанием и высотой.',36]];
+const WHY=['V = a³ = 3³ = 27.','c² = 6² + 8² = 100, c = 10.','Катет против 30° равен половине гипотенузы: 0,5.','V = 4πR³/3 = 36π.','S = 4 · 7 = 28.','sin²α = 1 − 0,36 = 0,64, sin α = 0,8.','l² = 3² + 4² = 25, l = 5.','d² = 4 + 9 + 36 = 49, d = 7.','Сечение: правильный треугольник со стороной √2. S = √3/4 · 2 ≈ 0,87.','Объём цилиндра в 3 раза больше: 36.'];
+let sx='sin(x)*cos(y)',ya=.6,pa=.5,last=null;
+function surf(){
+  const src=sx.toLowerCase().replace(/,/g,'.').replace(/\s/g,'');
+  if(!/^(sin|cos|tan|sqrt|abs|log|pi|x|y|[0-9.+\-*/^()])+$/.test(src))return'Можно: x, y, числа, + - * / ^, sin, cos, sqrt, abs, log.';
+  try{const F=Function('x','y','with(Math)return '+src.replace(/^-/,'0-').replace(/\^/g,'**').replace(/pi/g,'PI').replace(/(\d)(?=[xy(])/g,'$1*'));
+    const s=Math.min(W,H)/10,pt=(a,b,z=F(a,b))=>Number.isFinite(z)&&Math.abs(z)<8?[W/2+(a*Math.cos(ya)-b*Math.sin(ya))*s,H/2-(z*Math.cos(pa)+(a*Math.sin(ya)+b*Math.cos(ya))*Math.sin(pa))*s]:null;
+    for(let i=-12;i<=12;i++){const u=i/4,v=[...Array(25).keys()].map(j=>(j-12)/4);line(v.map(t=>pt(u,t)),col('--acc'),1);line(v.map(t=>pt(t,u)),col('--hot'),1)}
+    [['x',4,0,0],['y',0,4,0],['z',0,0,4]].forEach(([n,a,b,z])=>{const e=pt(a,b,z);line([pt(0,0,0),e],col('--ink'),2);txt(n,e)});
+    return'z = '+sx+'. Ведите пальцем, чтобы повернуть.'}catch(e){return'Проверьте формулу, например: x^2-y^2.'}
+}
+function tri(){
+  const P=T.map(p=>[p[0]*W,p[1]*H]),[A,B,C]=P,ink=col('--ink'),hot=col('--hot'),acc=col('--acc');
+  const s=[dist(B,C),dist(C,A),dist(A,B)],p=s[0]+s[1]+s[2],S=Math.abs((B[0]-A[0])*(C[1]-A[1])-(C[0]-A[0])*(B[1]-A[1]))/2;
+  line([...P,A],ink,2.5);
+  P.forEach((a,i)=>{const b=P[(i+1)%3],d=P[(i+2)%3],at=t=>[b[0]+(d[0]-b[0])*t,b[1]+(d[1]-b[1])*t];
+    if(on.med)line([a,at(.5)],acc);
+    if(on.bis)line([a,at(s[(i+2)%3]/(s[(i+1)%3]+s[(i+2)%3]))],hot);
+    if(on.alt){const h=at(((a[0]-b[0])*(d[0]-b[0])+(a[1]-b[1])*(d[1]-b[1]))/dist(b,d)**2);x.setLineDash([6,5]);line([a,h],ink,1.5);line([b,h,d],ink,1);x.setLineDash([])}});
+  if(S>1){
+    if(on.inc)circ([0,1].map(j=>(s[0]*A[j]+s[1]*B[j]+s[2]*C[j])/p),2*S/p,hot);
+    if(on.out){const D=2*(A[0]*(B[1]-C[1])+B[0]*(C[1]-A[1])+C[0]*(A[1]-B[1])),n=P.map(a=>a[0]**2+a[1]**2);
+      const O=[(n[0]*(B[1]-C[1])+n[1]*(C[1]-A[1])+n[2]*(A[1]-B[1]))/D,(n[0]*(C[0]-B[0])+n[1]*(A[0]-C[0])+n[2]*(B[0]-A[0]))/D];circ(O,dist(O,A),acc)}}
+  P.forEach((a,i)=>{x.fillStyle=hot;x.beginPath();x.arc(...a,8,0,7);x.fill();txt('ABC'[i],a)});
+  const u=30,ang=i=>{const[a,b,d]=[s[i],s[(i+1)%3],s[(i+2)%3]];return f(Math.acos(Math.max(-1,Math.min(1,(b*b+d*d-a*a)/(2*b*d))))/R)};
+  return`AB = ${f(s[2]/u)}, BC = ${f(s[0]/u)}, CA = ${f(s[1]/u)}. ∠A = ${ang(0)}°, ∠B = ${ang(1)}°, ∠C = ${ang(2)}°. Площадь ${f(S/u/u)}, периметр ${f(p/u)}.`;
+}
+function trig(){
+  const r=Math.min(W,H)*.36,O=[W/2,H/2],t=deg*R,M=[O[0]+r*Math.cos(t),O[1]-r*Math.sin(t)];
+  line([[0,O[1]],[W,O[1]]],col('--line'));line([[O[0],0],[O[0],H]],col('--line'));circ(O,r,col('--ink'));
+  line([O,M],col('--ink'),2.5);line([M,[M[0],O[1]]],col('--hot'),4);line([O,[M[0],O[1]]],col('--acc'),4);txt(deg+'°',M);
+  const co=Math.cos(t),si=Math.sin(t),v=(a,b)=>Math.abs(b)<1e-9?'не существует':f(a/b);
+  return`sin = ${f(si)} (розовый), cos = ${f(co)} (синий), tg = ${v(si,co)}, ctg = ${v(co,si)}. Радианы: ${f(deg/180)}π.`;
+}
+function fn(){
+  const src=expr.toLowerCase().replace(/,/g,'.').replace(/\s/g,'');
+  const O=[W/2,H/2];
+  for(let i=Math.floor(-O[0]/k);i<=W/k/2;i++){line([[O[0]+i*k,0],[O[0]+i*k,H]],col('--line'),1)}
+  for(let i=Math.floor(-O[1]/k);i<=H/k/2;i++){line([[0,O[1]+i*k],[W,O[1]+i*k]],col('--line'),1)}
+  line([[0,O[1]],[W,O[1]]],col('--ink'));line([[O[0],0],[O[0],H]],col('--ink'));txt('1',[O[0]+k-8,O[1]+20]);
+  if(!/^(sin|cos|tan|sqrt|abs|log|pi|x|[0-9.+\-*/^()])+$/.test(src))return'Можно: x, числа, + - * / ^, sin, cos, tan, sqrt, abs, log, pi.';
+  try{const F=Function('x','with(Math)return '+src.replace(/^-/,'0-').replace(/\^/g,'**').replace(/pi/g,'PI').replace(/(\d)(?=x|\()/g,'$1*'));
+    line([...Array(Math.ceil(W)+1).keys()].map(i=>{const y=F((i-O[0])/k),Y=O[1]-y*k;return Number.isFinite(y)&&Math.abs(Y)<4*H?[i,Y]:null}),col('--hot'),3);
+    return'y = '+expr}catch(e){return'Проверьте формулу, например: x^2-2 или sin(x).'}
+}
+function draw(){
+  if(sub=='st'||sub=='task')return;
+  x.clearRect(0,0,W,H);
+  $('o2').textContent=sub=='pl'?tri():sub=='tr'?trig():sub=='sf'?surf():fn();
+}
+function ui(){
+  $('stereo').hidden=sub!='st';$('other').hidden=sub=='st';$('s2').hidden=sub=='task';
+  const names={med:'Медианы',bis:'Биссектрисы',alt:'Высоты',inc:'Вписанная окружность',out:'Описанная окружность'};
+  $('opts').innerHTML=sub=='pl'?Object.entries(names).map(([i,n])=>`<button data-o="${i}" aria-pressed="${!!on[i]}">${n}</button>`).join(''):sub=='tr'?[0,30,45,60,90,120,180,270].map(a=>`<button data-a="${a}">${a}°</button>`).join(''):sub=='sf'?['x^2/4-y^2/4','sin(x)*cos(y)','(x^2+y^2)/4','sqrt(9-x^2-y^2)'].map(e=>`<button data-s3="${e}">${e}</button>`).join(''):sub=='fn'?['x^2-2','sin(x)','cos(x)','1/x','sqrt(x)','abs(x)'].map(e=>`<button data-e="${e}">${e}</button>`).join(''):'';
+  $('ctl').innerHTML=sub=='tr'?`<input type="range" id="deg" aria-label="Угол" min="0" max="360" value="${deg}">`:sub=='fn'?`<input id="ex" aria-label="Функция" value="${expr}"><button data-z="1.25">+</button><button data-z="0.8">−</button>`:sub=='sf'?`<input id="ex3" aria-label="Функция двух переменных" value="${sx}">`:sub=='task'?'<input id="ans" aria-label="Ответ" inputmode="decimal" placeholder="Ваш ответ"><button data-t="check">Проверить</button><button data-t="next">Дальше</button><button data-t="why">Разбор</button>':'';
+  if(sub=='task')$('o2').textContent=TASKS[q][0];
+  draw();
+}
+const list={st:'Стереометрия',pl:'Планиметрия',tr:'Тригонометрия',fn:'Графики',sf:'Поверхности',task:'Задачи'};
+const nav=()=>$('subj').innerHTML=Object.entries(list).map(([i,n])=>`<button data-j="${i}" aria-pressed="${i==sub}">${n}</button>`).join('');
+$('subj').onclick=e=>{const j=e.target.dataset.j;if(!j)return;sub=j;const l=$('subj').scrollLeft;nav();$('subj').scrollLeft=l;ui()};
+$('opts').onclick=e=>{const{o,a,e:ex}=e.target.dataset;if(o){on[o]=!on[o];e.target.setAttribute('aria-pressed',on[o]);draw()}if(a){deg=+a;$('deg').value=a;draw()}if(e.target.dataset.s3){sx=e.target.dataset.s3;$('ex3').value=sx;draw()}if(ex){expr=ex;$('ex').value=ex;draw()}};
+$('ctl').oninput=e=>{if(e.target.id=='deg')deg=+e.target.value;if(e.target.id=='ex3')sx=e.target.value;if(e.target.id=='ex')expr=e.target.value;draw()};
+$('ctl').onclick=e=>{const{z,t}=e.target.dataset;if(z){k=Math.max(10,Math.min(120,k*z));draw()}
+  if(t=='why')$('o2').textContent=TASKS[q][0]+' Разбор: '+WHY[q];
+  if(t=='next'){q=(q+1)%TASKS.length;ui()}
+  if(t=='check'){const v=parseFloat($('ans').value.replace(',','.'));$('o2').textContent=TASKS[q][0]+(Math.abs(v-TASKS[q][1])<.001?' Верно!':' Пока неверно, попробуйте ещё.')}};
+const at=e=>{const r=c.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+c.style.touchAction='none';
+c.onpointerdown=e=>{if(sub=='sf'){last=at(e);c.setPointerCapture(e.pointerId)}if(sub!='pl')return;const p=at(e);drag=T.findIndex(t=>dist([t[0]*W,t[1]*H],p)<30);c.setPointerCapture(e.pointerId)};
+c.onpointermove=e=>{if(last){const p=at(e);ya+=(p[0]-last[0])*.01;pa=Math.max(0,Math.min(1.5,pa+(p[1]-last[1])*.01));last=p;draw()}if(drag<0)return;const p=at(e);T[drag]=[Math.max(.03,Math.min(.95,p[0]/W)),Math.max(.06,Math.min(.97,p[1]/H))];draw()};
+c.onpointerup=c.onpointercancel=()=>{drag=-1;last=null};
+new ResizeObserver(()=>{W=c.clientWidth;H=c.clientHeight;c.width=W*devicePixelRatio;c.height=H*devicePixelRatio;x.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);draw()}).observe($('s2'));
+matchMedia('(prefers-color-scheme:dark)').onchange=draw;
+nav();ui();
+})();
+</script>
+<script>
+// чертёж плавно появляется после выбора в списке
+document.addEventListener('change',e=>{if(!e.target.matches('.pick')||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  document.querySelectorAll('canvas').forEach(c=>c.animate([{opacity:0,transform:'scale(.9)'},{opacity:1,transform:'none'}],{duration:400,easing:'ease-out'}))});
+// длинные ряды кнопок показываются выпадающими списками
+for(const [id,title,hint] of [['subj','Раздел'],['shapes','Фигура'],['types','Вид сечения'],['opts','Построения','Выбрать построение или пример']]){
+  const row=document.getElementById(id),sel=document.createElement('select');
+  sel.className='pick';sel.setAttribute('aria-label',title);row.before(sel);
+  const sync=()=>{const b=[...row.querySelectorAll('button')];sel.hidden=row.hidden||!b.length;
+    sel.replaceChildren(...b.map((x,i)=>new Option((hint?(x.getAttribute('aria-pressed')=='true'?'✓ ':''):title+': ')+x.textContent,i)));
+    if(hint){sel.prepend(new Option(hint,-1));sel.value=-1}
+    else sel.value=Math.max(0,b.findIndex(x=>x.getAttribute('aria-pressed')=='true'))};
+  sel.onchange=()=>row.querySelectorAll('button')[sel.value]?.click();
+  new MutationObserver(sync).observe(row,{childList:true,subtree:true,attributes:true});sync();
+}
+</script>
+</html>
